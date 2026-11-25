@@ -5,13 +5,14 @@
 Summary:	Embeded HTTP server library
 Summary(pl.UTF-8):	Biblioteka wbudowanego serwera HTTP
 Name:		libmicrohttpd
-Version:	1.0.10
+Version:	1.0.11
 Release:	1
 License:	LGPL v2.1+
 Group:		Libraries
 Source0:	https://ftp.gnu.org/gnu/libmicrohttpd/%{name}-%{version}.tar.gz
-# Source0-md5:	dc61b2a3dcf3576701f41a34c63a8778
+# Source0-md5:	bd811a87d8435f92d54306a78323a248
 Patch0:		%{name}-info.patch
+Patch1:		%{name}-version.patch
 URL:		http://www.gnu.org/software/libmicrohttpd/
 BuildRequires:	autoconf >= 2.64
 BuildRequires:	automake >= 1:1.11
@@ -67,6 +68,7 @@ Biblioteka statyczna libmicrohttpd.
 %prep
 %setup -q
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %{__libtoolize}
